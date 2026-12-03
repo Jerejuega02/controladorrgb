@@ -13,14 +13,14 @@ document.getElementById("boton-enviar").addEventListener("click", (event) => {
 	const colores = document.querySelectorAll(".input-color")
 
 	let coloresElegidos = ""
+	let contador = 1
 
 	colores.forEach(color => {
-		coloresElegidos += color1.value;
-		coloresElegidos += color2.value;
-		coloresElegidos += color3.value;
+		coloresElegidos += "color" + str(contador) + "=" + color.value + "&";
+		contador++;
 	});
 
-    xhr.open("GET", "/update?coloresElegidos" + element.id + "&state=1", true)
+    xhr.open("GET", "/update?" + coloresElegidos, true)
 
     xhr.send();
 })
